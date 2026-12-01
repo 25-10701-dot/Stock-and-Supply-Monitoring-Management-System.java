@@ -17,8 +17,6 @@ Let users view available supplies and request items, with the system automatical
 Display real-time stock status alerts such as Low Stock or Out of Stock when supplies run low. 
 
 ## Target Users
-Identify who will use the application.
-## Target Users
 
 Identify who will use the application.
 
