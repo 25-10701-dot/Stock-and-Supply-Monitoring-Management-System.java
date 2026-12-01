@@ -62,19 +62,29 @@ Explain how the project will use the concepts learned in OOP 101.
 | **Polymorphism** | This can be applied in future improvements by allowing different supply types to have their own versions of a common method. |
 | **Abstraction** | The system simplifies inventory management by providing menus and options so users can perform tasks without dealing with complex program operations. |
 
-## Sample Screenshots
+## Known Limitations
 
-| Screenshot | Function Name |
+* **Hardcoded Logins & Visible Passwords:** Admin (`admin`) and Employee (`staff101`) credentials are hardcoded in `StaffSession` and `RequesterSession`, and terminal input displays passwords in plain text.
+* **Flat-File Storage:** Data is saved in local text files (`inventory.txt` and `history.txt`) instead of a database, restricting usage to single-terminal execution without concurrent multi-user support.
+* **Fixed Units & Low-Stock Threshold:** All quantities are tracked strictly in pieces (`pcs`), and the low-stock alert is hardcoded globally to `<= 5 pcs`.
+* **Single-Item Slips & Immediate Deduction:** Employees can only request one item type per **Supply Release Slip**, and stock is deducted automatically without an Admin approval step.
+* **Console-Only & No File Export:** Lacks a Graphical User Interface (GUI), an undo/archive feature for deleted items, and CSV/PDF export options for reports and slips.
+
+## Future Improvements
+
+* **Database & Multi-User Support:** Migrate from `.txt` files to a relational database (MySQL or MariaDB) to support concurrent users, data integrity, and faster log queries.
+* **Dynamic Accounts & Masked Passwords:** Replace hardcoded credentials with a user management system featuring encrypted passwords and hidden terminal/GUI password input.
+* **Multi-Item Cart & Approval Flow:** Allow employees to bundle multiple items into one **Supply Release Slip** and add a `PENDING` / `APPROVED` status before deducting stock.
+* **Custom Units, Thresholds & Archiving:** Support multiple units (e.g., boxes, reams, packs), item-specific low-stock thresholds, and soft-delete archiving for removed items.
+* **GUI & Exportable Reports:** Build a Java Swing or JavaFX interface on top of the existing OOP classes and add CSV/PDF exporting for inventory reports and release slips.
+
+* ## Project Contributors
+
+| Name | GitHub |
 | :--- | :--- |
-| ![Main Menu and Staff Admin Login](screenshots/Screenshot%202026-11-27%20095356.png) | **Main Menu & Staff Admin Login** (`mainMenu()` / `adminLogin()`) |
-| ![Add New Supply Item](screenshots/Screenshot%202026-11-27%20100203.png) | **Add New Item** (`addNewItem()`) |
-| ![Supply Release Slip](screenshots/Screenshot%202026-11-27%20100522.png) | **Supply Release Slip** (`printReleaseSlip()`) |
-| ![Get Supplies and Supply Release Slip](screenshots/Screenshot%202026-11-27%20100533.png) | **Get Supplies (Employee Requisition & Release Slip)** (`getSupplies()`) |
-| ![Main Menu](screenshots/Screenshot%202026-11-27%20102256.png) | **Stock & Supply Monitoring System Main Menu** (`displayMainMenu()`) |
-| ![Admin Login to Staff Menu](screenshots/Screenshot%202026-11-27%20102329.png) | **Admin Login & Staff Menu Navigation** (`staffMenu()`) |
-| ![Add New Supply Item with Category](screenshots/Screenshot%202026-11-27%20102413.png) | **Add New Item (With Category & Loop Prompt)** (`addNewItem()`) |
-| ![Add Stock Replenish](screenshots/Screenshot%202026-11-27%20102443.png) | **Add Stock / Replenish** (`addStock()`) |
-| ![Edit Supply Item](screenshots/Screenshot%202026-11-27%20102513.png) | **Edit Item** (`editItem()`) |
-| ![View Active Inventory](screenshots/Screenshot%202026-11-27%20102531.png) | **View Inventory** (`viewInventory()`) |
-```[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+| Lucero, Reinier Isaac A. | Reinier Lucero |
+| Prince Jon Tordecilla | Princejon08 |
+| Plata, Greizel I. | ixezelll |
+| Fallurin, Fritz Andrew | fallurinf-sketch |
+
 
